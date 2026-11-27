@@ -1,0 +1,95 @@
+name: Bygg Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Hent kildekoden
+        uses: actions/checkout@v4
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Installer Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Installer SDK 35
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Test og bygg debug APK
+        working-directory: android
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
+      - name: Last opp APK (debug)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Helsemaler-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # Valgfri stabil signering: uten egne signeringshemmeligheter
+      # kan debug-APK kreve avinstallering ved neste native oppdatering.
+      - name: Klargjør valgfri release-signering
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo 'Ingen release-nøkkel konfigurert. Bare debug-APK bygges.'
+            exit 0
+          fi
+          if [[ -z "$STORE_PASS" || -z "$KEY_ALIAS" || -z "$KEY_PASS" ]]; then
+            echo 'En eller flere ANDROID_KEYSTORE_* Secrets mangler.' >&2
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          echo 'ANDROID_KEYSTORE_PATH=release.keystore' >> "$GITHUB_ENV"
+          echo 'ANDROID_KEYSTORE_PASSWORD<<END_PASS' >> "$GITHUB_ENV"
+          printf '%s\n' "$STORE_PASS" >> "$GITHUB_ENV"
+          echo 'END_PASS' >> "$GITHUB_ENV"
+          echo 'ANDROID_KEY_ALIAS<<END_ALIAS' >> "$GITHUB_ENV"
+          printf '%s\n' "$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo 'END_ALIAS' >> "$GITHUB_ENV"
+          echo 'ANDROID_KEY_PASSWORD<<END_KEY' >> "$GITHUB_ENV"
+          printf '%s\n' "$KEY_PASS" >> "$GITHUB_ENV"
+          echo 'END_KEY' >> "$GITHUB_ENV"
+          echo 'SIGNED_RELEASE_ENABLED=true' >> "$GITHUB_ENV"
+      - name: Bygg signert release APK (valgfritt)
+        if: env.SIGNED_RELEASE_ENABLED == 'true'
+        working-directory: android
+        run: gradle --no-daemon :app:assembleRelease
+      - name: Last opp signert APK (valgfritt)
+        if: env.SIGNED_RELEASE_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Helsemaler-Android-release
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Slett signeringsfil på runner
+        if: always()
+        run: rm -f android/app/release.keystore

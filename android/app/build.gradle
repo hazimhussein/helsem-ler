@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Optional stable release signing, supplied by GitHub Actions or local environment.
+def signingStore = System.getenv('ANDROID_KEYSTORE_PATH')
+def signingAlias = System.getenv('ANDROID_KEY_ALIAS')
+def signingStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def signingKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+def canSignRelease = [signingStore, signingAlias, signingStorePassword, signingKeyPassword]
+        .every { it != null && !it.isEmpty() }
+
+android {
+    namespace 'no.helsemaler.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'no.helsemaler.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (canSignRelease) {
+            release {
+                storeFile file(signingStore)
+                storePassword signingStorePassword
+                keyAlias signingAlias
+                keyPassword signingKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (canSignRelease) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.browser:browser:1.9.0'
+    testImplementation 'junit:junit:4.13.2'
+}

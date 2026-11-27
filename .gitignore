@@ -30,3 +30,16 @@ node_modules/
 Thumbs.db
 *.log
 coverage/
+
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.cxx/
+.idea/
+*.iml
+*.keystore
+*.jks
+*.apk
+*.aab

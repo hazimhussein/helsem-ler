@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Helsemåler</string>
+    <string name="subtitle">Vekt, trening, ernæring og fremgang – samlet på ett sted.</string>
+    <string name="url_hint">Lim inn den private webapp-lenken din fra Google Apps Script. Den skal begynne med https://script.google.com/macros/s/ og slutte med /exec.</string>
+    <string name="url_saved">Appen er klar. Den åpnes med den Google-kontoen du er logget inn med i nettleseren.</string>
+    <string name="open_app">Åpne Helsemåler</string>
+    <string name="change_url">Endre webapp-lenke</string>
+    <string name="invalid_url">Ugyldig lenke. Bruk en Google Apps Script-webappadresse som slutter med /exec.</string>
+    <string name="no_browser">Fant ingen tilgjengelig nettleser. Installer eller oppdater Chrome.</string>
+    <string name="privacy_info">Bildene og målingene dine blir i Google-kontoen din. Denne Android-appen lagrer bare webapp-lenken lokalt på telefonen.</string>
+</resources>

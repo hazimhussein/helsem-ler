@@ -174,3 +174,16 @@ Ved **helt ny installasjon** blir historikkarket opprettet, men de gamle radene 
 - [GitHub Actions Secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
 - [Google Apps Script webapp](https://developers.google.com/apps-script/guides/web)
 - `docs/BRUKERVEILEDNING.md` — instruksjoner fra versjon 3 for daglig bruk og feilsøking
+
+
+---
+
+## 📱 Android-app (installerbar APK)
+
+Prosjektet inneholder en Android-app i [`android/`](android/README.md). Den gir deg et **Helsemåler-ikon i Android-appskuffen**, og åpner Google Apps Script-webappen gjennom Chrome Custom Tabs. Det gir sikker Google-pålogging via vanlig nettleser, uten å flytte helsebilder eller Google-passord til APK-filen.
+
+**Slik får du APK-filen:** I GitHub går du til **Actions → Bygg Android APK → Run workflow**. Last ned **Helsemaler-Android-debug** fra ferdig jobb og installer `app-debug.apk` på mobilen. Ved første åpning limer du inn din private `/exec`-lenke fra Google Apps Script.
+
+Endringer i webappen synkroniseres fortsatt via `deploy.yml`; Android-appen trenger ingen ny installasjon når bare HTML-/Apps Script-koden oppdateres. Ved native Android-oppdateringer anbefales stabil release-signering. Les [full Android-veiledning](android/README.md) om installasjon, signering og feilsøking.
+
+**Merk:** APK-en må bygges via GitHub Actions eller Android Studio.

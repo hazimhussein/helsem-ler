@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Helsemåler</title>
+  <style>
+  :root{--ink:#173346;--muted:#698091;--bg:#f3f7f9;--paper:#fff;--navy:#123047;--teal:#117e83;--mint:#dcf5ef;--stroke:#dce7eb;--shadow:0 5px 25px rgba(17,52,73,.06);--r:19px}
+  *{box-sizing:border-box}html{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}header{background:var(--navy);color:white;padding:22px max(18px,calc((100vw - 1120px)/2));border-bottom:5px solid #19a8aa} .hero{display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{display:flex;gap:12px;align-items:center}.brand-mark{background:#1e5967;border:1px solid #49848e;width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:22px}.hero h1{font-size:23px;letter-spacing:-.6px;margin:0}.hero p{color:#c4d7df;font-size:12px;margin:4px 0 0}.status{font-size:12px;color:#bce4e1;display:flex;gap:7px;align-items:center}.dot{width:8px;height:8px;border-radius:8px;background:#7de6ce;display:inline-block}.wrapper{max-width:1156px;padding:20px 18px 100px;margin:0 auto}.nav{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}.nav button{padding:11px 15px;border:1px solid #d7e2e6;background:#fff;color:#527085;border-radius:12px;white-space:nowrap;font-size:14px;font-weight:650}.nav button.active{background:var(--navy);color:white;border-color:var(--navy)}.screen{display:none}.screen.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.section-head h2{margin:0 0 5px;font-size:23px;letter-spacing:-.65px}.section-head p{color:var(--muted);margin:0;font-size:13px;line-height:1.5}.pill{font-size:12px;background:#e3eeef;color:#24596b;border-radius:99px;padding:8px 12px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.kpi{background:var(--paper);border-radius:var(--r);padding:17px;border:1px solid var(--stroke);box-shadow:var(--shadow)}.kpi .name{color:#698092;font-size:12px}.kpi .value{font-size:27px;font-weight:730;letter-spacing:-1.1px;margin-top:8px;line-height:1.2}.kpi .unit{font-size:12px;color:#7b909f;font-weight:400}.kpi .detail{font-size:11px;color:#78909b;margin-top:8px}.panel{background:var(--paper);border:1px solid var(--stroke);border-radius:var(--r);box-shadow:var(--shadow);padding:21px;margin-top:15px}.panel-title{font-size:16px;margin:0;font-weight:750;letter-spacing:-.25px}.sub{font-size:12px;color:var(--muted);margin:5px 0 0}.split{display:grid;grid-template-columns:1.6fr 1fr;gap:15px}.chart-wrap{min-height:235px;width:100%;margin-top:18px}.chart-wrap svg{width:100%;max-height:290px;overflow:visible}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#6b8292;font-size:11px;margin-top:7px}.legend i{width:16px;height:3px;display:inline-block;vertical-align:middle;margin-right:6px;border-radius:2px}.small-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.empty{display:flex;align-items:center;justify-content:center;min-height:225px;color:#8797a2;font-size:13px;text-align:center;border:1px dashed #d7e5e7;border-radius:12px;padding:18px}.panel-footer{font-size:12px;color:#6a8291;margin-top:16px}.form-panel{max-width:850px;margin:0 auto}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:#486575;font-weight:680}.field input,.field select,.field textarea{border-radius:11px;border:1px solid #cfdee3;background:#fbfdfd;padding:12px 13px;outline:0;color:var(--ink);width:100%;min-height:46px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#168a90;box-shadow:0 0 0 3px #d3efeb}.field textarea{min-height:85px;resize:vertical}.full{grid-column:1/-1}.form-intro{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.6}.field-note{font-size:11px;color:#8795a1}.actionbar{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:19px}.primary{border:0;background:var(--teal);color:#fff;font-weight:750;padding:12px 19px;border-radius:11px;min-height:45px}.primary:disabled{opacity:.58;cursor:wait}.secondary{border:1px solid #cbdfe2;color:#2f6371;background:white;font-weight:700;padding:12px 14px;border-radius:11px}.recent{margin-top:15px}.list-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf2f3;font-size:13px}.list-row:last-child{border:0}.list-row small{color:var(--muted)}.danger{background:#fff2f0;color:#ba554f;border:0;padding:8px 10px;border-radius:8px}.hint{padding:13px 15px;background:#edf7f6;border-left:3px solid #26a79e;color:#356877;border-radius:6px;margin:13px 0;font-size:12px;line-height:1.6}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;background:#173947;color:#fff;box-shadow:0 8px 40px #0002;padding:13px 18px;border-radius:14px;font-size:13px;display:none;z-index:100;max-width:90vw}.toolbar{display:flex;align-items:center;gap:9px}.toolbar select{padding:8px 12px;border-radius:9px;border:1px solid var(--stroke);background:#fff;color:#567284}.muted{color:var(--muted)}.loading{opacity:.5;pointer-events:none}.footer{margin:24px 0;color:#92a4af;font-size:11px;text-align:center}.top-note{color:#b6d2d7;font-size:11px;margin-top:4px}
+  @media(max-width:760px){header{padding:17px 17px 20px}.hero h1{font-size:21px}.status{display:none}.wrapper{padding:16px 13px 88px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px}.kpi .value{font-size:24px}.split{grid-template-columns:1fr}.small-grid{grid-template-columns:1fr}.panel{padding:16px;margin-top:12px}.section-head h2{font-size:21px}.nav{gap:7px}.nav button{font-size:12px;padding:10px 12px}.form-grid{gap:13px}.form-panel{padding:17px}.pill{display:none}.chart-wrap{min-height:185px}.actionbar{justify-content:stretch}.actionbar button{flex:1}}
+  @media(max-width:420px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.chart-wrap{min-height:170px}.toolbar select{width:94px}.legend{font-size:10px}.hero p{font-size:11px}}
+  [hidden]{display:none!important}
+  .photo-upload-form{margin-top:18px}.photo-upload-preview{display:flex;align-items:center;gap:14px;background:#f6fafb;border:1px solid var(--stroke);border-radius:13px;padding:12px;margin-top:14px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+  .photo-upload-preview img{width:80px;height:98px;object-fit:cover;border-radius:9px}
+  .photo-mode-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 0}.photo-mode-button{background:#fff;border:1px solid var(--stroke);color:#496777;border-radius:11px;padding:11px 14px;font-weight:700}.photo-mode-button.active{background:var(--navy);border-color:var(--navy);color:#fff}.photo-mode-pane{display:none}.photo-mode-pane.active{display:block}
+  .photo-toolbar{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}.photo-filter-controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.photo-filter-controls .field{min-width:140px}.photo-filter-controls input,.photo-filter-controls select{font-size:13px;min-height:41px;padding:8px}.photo-filter-controls button{min-height:41px}
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:20px}.photo-card{background:#f8fbfc;border:1px solid var(--stroke);border-radius:13px;overflow:hidden;min-width:0}.photo-card-image{border:0;padding:0;background:#e9f1f3;width:100%;height:195px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;overflow:hidden}.photo-card-image img{width:100%;height:100%;object-fit:cover}.photo-card-details{padding:11px}.photo-card-details strong{font-size:13px}.photo-card-details p{font-size:11px;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}.photo-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.photo-card-footer button{font-size:11px}
+  .photo-compare-toolbar{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:20px 0}.photo-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.photo-compare-item{min-width:0}.photo-compare-caption{font-size:12px;font-weight:700;color:#597587;margin-bottom:8px}.photo-compare-frame{height:360px;background:#f2f7f8;border:1px solid var(--stroke);border-radius:13px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;overflow:hidden;font-size:12px;padding:10px}.photo-compare-frame img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+  .photo-film-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.photo-film-summary{font-size:13px;color:#567384}.photo-film-stage{max-width:300px;margin:12px auto}.photo-film-stage canvas{display:block;max-width:100%;height:auto;border:1px solid #244554;border-radius:13px;background:#112b38}.photo-film-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.photo-film-actions button:disabled{opacity:.5;cursor:not-allowed}
+  .photo-lightbox{position:fixed;inset:0;background:rgba(5,20,29,.94);z-index:200;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 14px 20px;gap:15px}.photo-lightbox img{max-width:95vw;max-height:78vh;object-fit:contain}.photo-lightbox p{color:white;font-size:13px;margin:0;text-align:center}.photo-lightbox-close{position:absolute;right:20px;top:18px;color:#fff;background:transparent;border:1px solid #7698a6;border-radius:10px;padding:10px 13px}
+  @media(max-width:760px){.photo-compare-frame{height:280px}.photo-compare-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-compare-toolbar button{grid-column:1/-1}.photo-film-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-card-image{height:180px}.photo-filter-controls{width:100%}}
+  @media(max-width:420px){.photo-mode-button{font-size:12px;padding:10px 11px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card-image{height:150px}.photo-compare-grid{gap:8px}.photo-compare-frame{height:245px;padding:4px}.photo-compare-caption{font-size:11px}}
+  </style>
+</head>
+<body>
+<header><div class="hero"><div class="brand"><div class="brand-mark">♡</div><div><h1>Helsemåler</h1><p>Trening, ernæring, kroppsmål og velvære</p></div></div><div class="status"><span class="dot"></span><span id="connection">Kobler til Google Sheets …</span></div></div></header>
+<main class="wrapper">
+  <nav class="nav" aria-label="Hovedmeny">
+    <button data-tab="dashboard" class="active">▦ Oversikt</button>
+    <button data-tab="daily">◷ Daglig</button>
+    <button data-tab="body">◎ Kroppsmål</button>
+    <button data-tab="training">◈ Trening</button>
+    <button data-tab="photos">▧ Bilder</button>
+    <button data-tab="settings">⚙ Innstillinger</button>
+  </nav>
+  <section id="dashboard" class="screen active">
+    <div class="section-head"><div><h2>Min fremgang</h2><p>En samlet oversikt basert på dine egne registreringer.</p></div><div class="toolbar"><select id="period" aria-label="Periode"><option value="30">30 dager</option><option value="90" selected>90 dager</option><option value="365">12 måneder</option><option value="0">Hele perioden</option></select></div></div>
+    <div class="grid">
+      <article class="kpi"><div class="name">Siste vekt</div><div class="value" id="kpiWeight">–</div><div class="detail" id="kpiWeightDate">Ingen registrering</div></article>
+      <article class="kpi"><div class="name">Vektendring</div><div class="value" id="kpiDelta">–</div><div class="detail">Fra første til siste måling</div></article>
+      <article class="kpi"><div class="name">Kaloriinntak</div><div class="value" id="kpiCalories">–</div><div class="detail">Snitt siste 7 registreringer</div></article>
+      <article class="kpi"><div class="name">Trening</div><div class="value" id="kpiSessions">–</div><div class="detail">Økter siste 7 dager</div></article>
+    </div>
+    <div class="split">
+      <article class="panel"><h3 class="panel-title">Vektutvikling</h3><p class="sub">Målinger og glidende gjennomsnitt over 7 kalenderdager</p><div class="chart-wrap" id="weightChart"></div><div class="legend"><span><i style="background:#0f7887"></i>Vekt</span><span><i style="background:#ed9c65"></i>7-dagers gjennomsnitt</span><span><i style="background:#8888b6;border-top:1px dashed #8888b6"></i>Mål (valgfritt)</span></div></article>
+      <article class="panel"><h3 class="panel-title">Ernæring</h3><p class="sub">Kalorier fra registrerte dager</p><div class="chart-wrap" id="calorieChart"></div><div class="legend"><span><i style="background:#19a4a2"></i>Kalorier (kcal)</span><span><i style="background:#8888b6"></i>Eget referansemål</span></div></article>
+    </div>
+    <div class="split"><article class="panel"><h3 class="panel-title">Kroppsmål</h3><p class="sub">Midjeomkrets (cm)</p><div class="chart-wrap" id="waistChart"></div></article><article class="panel"><h3 class="panel-title">Restitusjon og velvære</h3><p class="sub">Gjennomsnitt siste 14 registreringer</p><div id="wellbeing" style="margin-top:22px"></div></article></div>
+  </section>
+  <section id="daily" class="screen">
+    <div class="section-head"><div><h2>Daglig registrering</h2><p>Velg dato. Nye registreringer for samme dato oppdaterer eksisterende.</p></div></div>
+    <div class="panel form-panel"><div class="hint">Bruk de feltene som er relevante. Tomt betyr «ikke registrert». Energi og kalorier vises uten bedømmelse av enkeltdager.</div><form id="formDaily"><div class="form-grid" id="fieldsDaily"></div><div class="actionbar"><button type="reset" class="secondary">Tøm felter</button><button class="primary" type="submit">Lagre dag</button></div></form></div>
+  </section>
+  <section id="body" class="screen">
+    <div class="section-head"><div><h2>Kroppsmål</h2><p>Registrer ved behov. Vekt og midjemål vises automatisk på oversikten.</p></div></div>
+    <div class="panel form-panel"><form id="formBody"><div class="form-grid" id="fieldsBody"></div><div class="actionbar"><button type="reset" class="secondary">Tøm felter</button><button class="primary" type="submit">Lagre kroppsmål</button></div></form></div>
+  </section>
+  <section id="training" class="screen">
+    <div class="section-head"><div><h2>Treningslogg</h2><p>Legg inn én rad per øvelse eller kondisjonsøkt.</p></div></div>
+    <div class="panel form-panel"><form id="formTraining"><div class="form-grid" id="fieldsTraining"></div><div class="actionbar"><button class="primary" type="submit">Legg til økt</button></div></form></div>
+    <div class="panel recent"><h3 class="panel-title">Siste treningsregistreringer</h3><div id="recentTraining"></div></div>
+  </section>
+  <section id="photos" class="screen">
+    <div class="section-head"><div><h2>Fremgangsbilder</h2><p>Et visuelt arkiv med datomerking, før/etter-sammenligning og kort tidsfilm.</p></div><span class="pill" id="photoCount">0 bilder</span></div>
+    <div class="panel">
+      <h3 class="panel-title">Legg til bilde</h3>
+      <p class="sub">Velg et bilde fra mobilen eller ta et nytt. Lagres som en optimalisert JPEG i en privat mappe i Google Drive.</p>
+      <form id="formPhoto" class="photo-upload-form">
+        <div class="form-grid">
+          <div class="field"><label for="photoDate">Dato bildet ble tatt</label><input id="photoDate" type="date" required></div>
+          <div class="field"><label for="photoAngle">Bildevinkel</label><select id="photoAngle"><option>Forfra</option><option>Fra siden</option><option>Bakfra</option><option>Annet</option></select></div>
+          <div class="field full"><label for="photoFile">Bilde fra kamera / galleri</label><input id="photoFile" type="file" accept="image/*" required><span class="field-note">JPEG, PNG og bilder nettleseren kan lese (inkl. noen HEIC-varianter). Store bilder komprimeres automatisk.</span></div>
+          <div class="field full"><label for="photoNote">Kommentar (valgfritt)</label><input id="photoNote" type="text" maxlength="400" placeholder="F.eks. samme lys, samme posisjon"></div>
+        </div>
+        <div class="photo-upload-preview" id="photoUploadPreview" hidden><img id="photoUploadImage" alt="Forhåndsvisning av valgt bilde"><span id="photoUploadFileName"></span></div>
+        <div class="actionbar"><span id="photoUploadStatus" class="muted" role="status"></span><button type="submit" class="primary">Lagre bilde</button></div>
+      </form>
+      <div class="hint">Tips: Bruk omtrent samme lys, avstand, posering og bildevinkel ved ulike datoer. Bildene er personlige – webappen må publiseres med tilgang bare for deg.</div>
+    </div>
+    <div class="photo-mode-tabs" role="tablist" aria-label="Visning av fremgangsbilder">
+      <button class="photo-mode-button active" data-photo-mode="gallery" type="button" role="tab" aria-selected="true">▦ Galleri</button>
+      <button class="photo-mode-button" data-photo-mode="compare" type="button" role="tab" aria-selected="false">◫ Sammenlign</button>
+      <button class="photo-mode-button" data-photo-mode="film" type="button" role="tab" aria-selected="false">▷ Film / tidslinje</button>
+    </div>
+    <div id="photoGalleryView" class="photo-mode-pane active" role="tabpanel">
+      <div class="panel">
+        <div class="photo-toolbar">
+          <div><h3 class="panel-title">Bildearkiv</h3><p class="sub">Finn et bilde etter dato eller bildevinkel. Trykk på et bilde for å se det stort.</p></div>
+          <div class="photo-filter-controls"><div class="field"><label for="photoFilterDate">Dato</label><input id="photoFilterDate" type="date"></div><div class="field"><label for="photoFilterAngle">Vinkel</label><select id="photoFilterAngle"><option value="">Alle vinkler</option><option>Forfra</option><option>Fra siden</option><option>Bakfra</option><option>Annet</option></select></div><button id="photoResetFilter" class="secondary" type="button">Nullstill</button></div>
+        </div>
+        <div id="photoGallery" class="photo-grid" aria-live="polite"></div>
+        <div class="actionbar" id="photoMoreWrap" hidden><button id="photoMore" class="secondary" type="button">Vis flere bilder</button></div>
+      </div>
+    </div>
+    <div id="photoCompareView" class="photo-mode-pane" role="tabpanel" hidden>
+      <div class="panel">
+        <h3 class="panel-title">Før og etter</h3><p class="sub">Velg to registreringer. Begge vises side ved side, også på mobil.</p>
+        <div class="photo-compare-toolbar"><div class="field"><label for="compareLeft">Bilde 1</label><select id="compareLeft"></select></div><div class="field"><label for="compareRight">Bilde 2</label><select id="compareRight"></select></div><button class="secondary" id="photoSwap" type="button">Bytt plass</button></div>
+        <div class="photo-compare-grid"><div class="photo-compare-item"><div class="photo-compare-caption" id="compareLeftLabel">Bilde 1</div><div class="photo-compare-frame" id="compareLeftFrame">Velg et bilde</div></div><div class="photo-compare-item"><div class="photo-compare-caption" id="compareRightLabel">Bilde 2</div><div class="photo-compare-frame" id="compareRightFrame">Velg et bilde</div></div></div>
+        <p class="field-note" style="margin-top:14px">Bilder vises med lik rammestørrelse. Det gir ikke automatisk identisk utsnitt eller bildeskala.</p>
+      </div>
+    </div>
+    <div id="photoFilmView" class="photo-mode-pane" role="tabpanel" hidden>
+      <div class="panel">
+        <h3 class="panel-title">Utvikling over tid</h3><p class="sub">Sorter bildene fra eldste til nyeste, se en avspilling og lag en kort video uten å laste bildene opp til en ekstern videotjeneste.</p>
+        <div class="photo-film-controls">
+          <div class="field"><label for="filmAngle">Bildevinkel</label><select id="filmAngle"><option value="">Alle vinkler</option><option>Forfra</option><option>Fra siden</option><option>Bakfra</option><option>Annet</option></select></div>
+          <div class="field"><label for="filmFrom">Fra dato</label><input id="filmFrom" type="date"></div>
+          <div class="field"><label for="filmTo">Til dato</label><input id="filmTo" type="date"></div>
+          <div class="field"><label for="filmSeconds">Tid per bilde</label><select id="filmSeconds"><option value="0.5">0,5 sek</option><option value="0.8" selected>0,8 sek</option><option value="1.2">1,2 sek</option><option value="2">2 sek</option></select></div>
+        </div>
+        <p class="photo-film-summary" id="filmSummary">Legg til minst to bilder for å lage en film.</p>
+        <div class="photo-film-stage"><canvas id="filmCanvas" width="720" height="900" aria-label="Forhåndsvisning av bildevisning"></canvas></div>
+        <div class="photo-film-actions"><button id="filmPlay" class="secondary" type="button">▷ Spill av</button><button id="filmStop" class="secondary" type="button" disabled>■ Stopp</button><button id="filmDownload" class="primary" type="button">Last ned kort film</button></div>
+        <p id="filmStatus" class="field-note" role="status">Videoen eksporteres som MP4 eller WebM, avhengig av hva nettleseren støtter. Hold appen åpen under eksporten.</p>
+      </div>
+    </div>
+  </section>
+  <section id="settings" class="screen">
+    <div class="section-head"><div><h2>Innstillinger</h2><p>Rediger mål og referanseverdier når som helst.</p></div></div>
+    <div class="panel form-panel"><p class="form-intro">Kalorimålet er en valgfri referanselinje i grafen, ikke en grense som gir varsler eller kompenseringsforslag.</p><form id="formSettings"><div class="form-grid" id="fieldsSettings"></div><div class="actionbar"><button class="primary" type="submit">Lagre innstillinger</button></div></form><div class="hint" style="margin-top:24px"><strong>Datalagring:</strong> Registreringene ligger i ett regneark i din egen Google Drive, ikke i denne nettleseren. Det er samme data på mobil og PC. <span id="historyCount"></span></div><a id="sheetLink" style="color:#137f88;font-size:13px" target="_blank" rel="noopener noreferrer" href="#">Åpne datalagringsarket ↗</a></div>
+  </section>
+  <p class="footer">Privat sporingsverktøy · Helsemåler · Du eier Google Sheets-filen</p>
+</main>
+<div id="photoLightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Fremgangsbilde" hidden>
+  <button id="photoLightboxClose" class="photo-lightbox-close" type="button">✕ Lukk</button>
+  <img id="lightboxImage" alt="Fremgangsbilde">
+  <p id="lightboxCaption"></p>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+'use strict';
+const state={data:{daily:[],body:[],training:[],photos:[],settings:{},historyCount:0},period:90,active:'dashboard'};
+const fieldDefs={
+ daily:[['Dato','date','Dato'],['Kalorier','number','Kalorier (kcal)','0','1'],['Protein','number','Protein (g)','0','0.1'],['Karbohydrater','number','Karbohydrater (g)','0','0.1'],['Fett','number','Fett (g)','0','0.1'],['Søvn','number','Søvn (timer)','0','0.25'],['Søvnkvalitet','select','Søvnkvalitet (1–5)',['','1','2','3','4','5']],['Energi','select','Energi (1–5)',['','1','2','3','4','5']],['Humør','select','Humør (1–5)',['','1','2','3','4','5']],['Koffein','number','Koffein (mg)','0','1'],['Regelmessige måltider','select','Regelmessige måltider',['','Ja','Nei']],['Notater','textarea','Notater']],
+ body:[['Dato','date','Dato'],['Vekt','number','Vekt (kg)','1','0.1'],['Midje','number','Midje (cm)','1','0.1'],['Hofte','number','Hofte (cm)','1','0.1'],['Bryst','number','Bryst (cm)','1','0.1'],['Fettprosent','number','Fettprosent (%)','0','0.1'],['Hvilepuls','number','Hvilepuls (slag/min)','20','1'],['Systolisk','number','Systolisk blodtrykk','40','1'],['Diastolisk','number','Diastolisk blodtrykk','25','1'],['Notater','textarea','Notater']],
+ training:[['Dato','date','Dato'],['Type','select','Type',['','Styrke','Kondisjon','Mobilitet','Annet']],['Øvelse','text','Øvelse / aktivitet'],['Sett','number','Sett','0','1'],['Reps','number','Repetisjoner','0','1'],['Belastning','number','Belastning (kg)','0','0.5'],['Varighet','number','Varighet (min)','0','1'],['Distanse','number','Distanse (km)','0','0.1'],['RPE','select','RPE (1–10)',['','1','2','3','4','5','6','7','8','9','10']],['Notater','textarea','Notater']],
+ settings:[['calorieTarget','number','Kalorimål (kcal/dag)','0','1'],['proteinTarget','number','Proteinreferanse (g/dag)','0','1'],['weightGoal','number','Vektmål (kg)','1','0.1'],['startDate','date','Startdato'],['note','textarea','Personlige notater']]
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const num=v=>(v===''||v===null||v===undefined)?null:(Number.isFinite(Number(v))?Number(v):null);
+const fmt=(n,dec=1)=>n===null||n===undefined?'–':Number(n).toLocaleString('nb-NO',{maximumFractionDigits:dec,minimumFractionDigits:dec});
+const niceDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:'numeric'}):'–';
+const byDate=(a,b)=>String(a.Dato).localeCompare(String(b.Dato));
+function call(name,...args){return new Promise((resolve,reject)=>{if(!window.google?.script?.run){reject(new Error('Åpne webappen fra den publiserte Apps Script-lenken, ikke HTML-filen lokalt.'));return;}const r=google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e?.message||String(e)))); r[name](...args);});}
+function toast(msg,bad=false){const t=document.getElementById('toast');t.textContent=msg;t.style.background=bad?'#9a3b42':'#173947';t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',4400);}
+function renderFields(type){const root=document.getElementById('fields'+type.charAt(0).toUpperCase()+type.slice(1));root.innerHTML=fieldDefs[type].map(([key,kind,label,extra,step])=>{
+ const id=type+'_'+key.replace(/\W/g,'_'); let control='';
+ if(kind==='textarea') control=`<textarea id="${id}" name="${esc(key)}" rows="2" placeholder="Valgfritt"></textarea>`;
+ else if(kind==='select')control=`<select id="${id}" name="${esc(key)}">${extra.map(v=>`<option value="${esc(v)}">${esc(v||'Ikke registrert')}</option>`).join('')}</select>`;
+ else control=`<input id="${id}" name="${esc(key)}" type="${kind}" ${kind==='number'?`inputmode="decimal" min="${extra}" step="${step}"` : ''} ${kind==='date'?'required':''} />`;
+ return `<div class="field ${kind==='textarea'?'full':''}"><label for="${id}">${esc(label)}</label>${control}</div>`;
+ }).join('');
+ const date=root.querySelector('input[type=date]');if(date)date.value=today();}
+function putValues(form,entry){for(const el of form.elements){if(el.name && el.type!=='submit' && el.type!=='reset')el.value=(entry?.[el.name]??'');}}
+function fromForm(form){const out={};for(const el of form.elements){if(el.name && el.type!=='submit'&&el.type!=='reset')out[el.name]=el.value;}return out;}
+function bindForm(id,fn){const el=document.getElementById(id);el.addEventListener('submit',async e=>{e.preventDefault();const btn=el.querySelector('[type=submit]');btn.disabled=true;try{const msg=await call(fn,fromForm(el));toast(msg);await reload();if(fn==='saveTraining'){el.reset();el.elements.Dato.value=today();}}catch(error){toast(error.message,true)}finally{btn.disabled=false;}});}
+function fillExisting(type,date){const set=state.data[type]||[];const current=set.find(x=>x.Dato===date);const form=document.getElementById('form'+type.charAt(0).toUpperCase()+type.slice(1));putValues(form,current||{Dato:date});}
+function switchTab(tab){state.active=tab;document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===tab));document.querySelectorAll('.nav button').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab));if(tab==='dashboard')renderDashboard();if(tab==='photos')refreshPhotosUI();window.scrollTo({top:0,behavior:'smooth'});}
+function lastRows(arr,field){return arr.filter(x=>num(x[field])!==null).sort(byDate)}
+function cutoffData(rows){if(!state.period)return rows;const ms=state.period*86400000;const cutoff=Date.now()-ms;return rows.filter(x=>new Date(x.Dato+'T12:00:00').getTime()>=cutoff)}
+function pointsWeight(){const all=lastRows(state.data.body,'Vekt');return all.map(item=>{const t=new Date(item.Dato+'T12:00:00').getTime();const recent=all.filter(j=>{const jt=new Date(j.Dato+'T12:00:00').getTime();return jt<=t && jt>=t-6*86400000;});return {date:item.Dato,value:num(item.Vekt),avg:recent.reduce((s,j)=>s+Number(j.Vekt),0)/recent.length};});}
+function chart(id,points,options={}){
+ const root=document.getElementById(id);const good=points.filter(x=>num(x.value)!==null).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!good.length){root.innerHTML='<div class="empty">Grafen vises når du har lagt inn noen registreringer.</div>';return;}
+ const w=690,h=280,px=44,py=23,b=43,r=15;const all=good.flatMap(x=>[x.value,...(x.avg===undefined?[]:[x.avg])]);if(num(options.target)!==null)all.push(num(options.target));
+ let min=Math.min(...all),max=Math.max(...all);const pad=(max-min||Math.max(1,max*.04))*.15;min-=pad;max+=pad;
+ const first=new Date(good[0].date+'T12:00:00').getTime(),last=new Date(good.at(-1).date+'T12:00:00').getTime();const span=last-first||86400000;
+ const x=t=>px+(t-first)/span*(w-px-r),y=v=>h-b-(v-min)/(max-min)*(h-py-b);
+ const coord=p=>[x(new Date(p.date+'T12:00:00').getTime()),y(p.value)];
+ const line=key=>good.filter(p=>num(p[key])!==null).map((p,i)=>(i?'L':'M')+x(new Date(p.date+'T12:00:00').getTime()).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
+ const lines=[0,.25,.5,.75,1].map(a=>{const yp=py+(h-py-b)*a;return `<line x1="${px}" y1="${yp}" x2="${w-r}" y2="${yp}" stroke="#e6eff0"/><text x="${px-8}" y="${yp+4}" font-size="11" fill="#8297a0" text-anchor="end">${fmt(max-(max-min)*a,options.decimals??1)}</text>`}).join('');
+ const dots=good.length<=80?good.map(p=>{const [xx,yy]=coord(p);return `<circle cx="${xx.toFixed(2)}" cy="${yy.toFixed(2)}" r="3.5" fill="${options.color||'#0f7887'}"><title>${esc(p.date)}: ${esc(fmt(p.value))}</title></circle>`}).join(''):'';
+ const goal=num(options.target)!==null?`<line x1="${px}" x2="${w-r}" y1="${y(num(options.target))}" y2="${y(num(options.target))}" stroke="#8888b6" stroke-width="2" stroke-dasharray="5 6" />`:'';
+ root.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(options.label||'Graf')}" preserveAspectRatio="xMidYMid meet">${lines}${goal}<path d="${line('value')}" fill="none" stroke="${options.color||'#0f7887'}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>${options.average?`<path d="${line('avg')}" fill="none" stroke="#ed9c65" stroke-width="2.5" stroke-linejoin="round"/>`:''}${dots}<text x="${px}" y="${h-12}" fill="#8297a0" font-size="11">${esc(niceDate(good[0].date))}</text><text x="${w-r}" y="${h-12}" fill="#8297a0" font-size="11" text-anchor="end">${esc(niceDate(good.at(-1).date))}</text></svg>`;
+}
+function renderDashboard(){
+ const body=lastRows(state.data.body,'Vekt'),nutrition=lastRows(state.data.daily,'Kalorier');
+ const latest=body.at(-1),first=body[0],delta=latest&&first&&body.length>1?Number(latest.Vekt)-Number(first.Vekt):null;
+ document.getElementById('kpiWeight').innerHTML=latest?fmt(latest.Vekt,1)+' <span class="unit">kg</span>':'–';
+ document.getElementById('kpiWeightDate').textContent=latest?niceDate(latest.Dato):'Ingen registrering';
+ document.getElementById('kpiDelta').innerHTML=delta===null?'–':(delta>0?'+':'')+fmt(delta,1)+' <span class="unit">kg</span>';
+ const cals=nutrition.slice(-7); const avg=cals.length?cals.reduce((s,x)=>s+Number(x.Kalorier),0)/cals.length:null;
+ document.getElementById('kpiCalories').innerHTML=avg===null?'–':fmt(avg,0)+' <span class="unit">kcal</span>';
+ const cut=new Date(Date.now()-7*86400000);const n=state.data.training.filter(x=>new Date(x.Dato+'T12:00:00')>=cut).length;
+ document.getElementById('kpiSessions').innerHTML=n+' <span class="unit">registreringer</span>';
+ chart('weightChart',cutoffData(pointsWeight()),{average:true,label:'Vekt i kg',target:state.data.settings.weightGoal});
+ chart('calorieChart',cutoffData(nutrition.map(x=>({date:x.Dato,value:Number(x.Kalorier)}))),{label:'Kalorier',color:'#19a4a2',decimals:0,target:state.data.settings.calorieTarget});
+ chart('waistChart',cutoffData(lastRows(state.data.body,'Midje').map(x=>({date:x.Dato,value:Number(x.Midje)}))),{label:'Midjeomkrets',color:'#419ea0'});
+ const vals=[['Søvn','Søvn','timer'],['Energi','Energi','av 5'],['Humør','Humør','av 5'],['Søvnkvalitet','Søvnkvalitet','av 5']];
+ document.getElementById('wellbeing').innerHTML=vals.map(([label,key,unit])=>{const arr=lastRows(state.data.daily,key).slice(-14),avg=arr.length?arr.reduce((s,a)=>s+Number(a[key]),0)/arr.length:null;return `<div class="list-row"><span>${label}</span><strong>${avg===null?'–':fmt(avg,1)} <small>${avg===null?'':unit}</small></strong></div>`}).join('');
+}
+function renderRecent(){const el=document.getElementById('recentTraining');const items=[...state.data.training].sort((a,b)=>b.Dato.localeCompare(a.Dato)).slice(0,8);el.innerHTML=items.length?items.map(x=>`<div class="list-row"><div><strong>${esc(x['Øvelse']||x.Type||'Trening')}</strong><div><small>${esc(niceDate(x.Dato))} · ${esc(x.Type||'')}${num(x.Belastning)!==null?' · '+esc(x.Belastning)+' kg':''}${num(x.Varighet)!==null?' · '+esc(x.Varighet)+' min':''}</small></div></div><button class="danger" data-delete="${esc(x.ID)}" type="button">Slett</button></div>`).join(''):'<p class="muted">Ingen treningsregistreringer ennå.</p>';}
+async function reload(){state.data=await call('getData');renderDashboard();renderRecent();refreshPhotosUI();for(const type of ['daily','body']){const form=document.getElementById('form'+type.charAt(0).toUpperCase()+type.slice(1));fillExisting(type,form.elements.Dato.value||today());}putValues(document.getElementById('formSettings'),state.data.settings);const sheetLink=document.getElementById('sheetLink');sheetLink.href=state.data.spreadsheetUrl||'#';document.getElementById('historyCount').textContent=(state.data.historyCount||0)+' historiske dager fra 2025 er arkivert separat.';document.getElementById('connection').textContent='Synkronisert med Google Sheets';}
+async function init(){initPhotos();for(const type of ['daily','body','training','settings'])renderFields(type);document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));document.getElementById('period').addEventListener('change',e=>{state.period=Number(e.target.value);renderDashboard()});bindForm('formDaily','saveDaily');bindForm('formBody','saveBody');bindForm('formTraining','saveTraining');bindForm('formSettings','saveSettings');for(const t of ['Daily','Body']){const form=document.getElementById('form'+t);form.elements.Dato.addEventListener('change',e=>fillExisting(t.toLowerCase(),e.target.value));form.addEventListener('reset',()=>setTimeout(()=>form.elements.Dato.value=today(),0));}
+ document.getElementById('recentTraining').addEventListener('click',async e=>{const btn=e.target.closest('button[data-delete]');if(!btn)return;if(!confirm('Vil du slette denne treningsregistreringen?'))return;btn.disabled=true;try{await call('deleteTraining',btn.dataset.delete);await reload();toast('Registreringen er slettet');}catch(err){toast(err.message,true)}finally{btn.disabled=false}});
+ try{await reload()}catch(error){document.getElementById('connection').textContent='Ikke tilkoblet';toast(error.message,true);document.getElementById('weightChart').innerHTML='<div class="empty">Ingen forbindelse. '+esc(error.message)+'</div>';} }
+/* Bilder hentes på forespørsel fra den private Apps Script-backenden. Ingen offentlige bilde-URL-er. */
+const photoState={thumbs:new Map(),full:new Map(),visible:18,previewUrl:null,run:null};
+function photoRows(){return [...(state.data.photos||[])].sort((a,b)=>a.Dato.localeCompare(b.Dato)||a.ID.localeCompare(b.ID));}
+function photoDescription(row){return niceDate(row.Dato)+' · '+row.Vinkel;}
+function photoCache(map,id,value,max){map.delete(id);map.set(id,value);while(map.size>max)map.delete(map.keys().next().value);}
+async function photoSrc(id,kind='thumb'){
+  const cache=kind==='thumb'?photoState.thumbs:photoState.full;
+  if(cache.has(id))return cache.get(id);
+  const url=await call('getPhotoImage',id,kind);
+  if(!/^data:image\/jpeg;base64,/.test(url))throw new Error('Uventet bildeformat fra serveren.');
+  photoCache(cache,id,url,kind==='thumb'?65:12);
+  return url;
+}
+function photoFilterRows(){const d=document.getElementById('photoFilterDate').value,angle=document.getElementById('photoFilterAngle').value;return photoRows().filter(p=>(!d||p.Dato===d)&&(!angle||p.Vinkel===angle)).reverse();}
+function renderPhotoGallery(){
+  const list=photoFilterRows(),visible=list.slice(0,photoState.visible),root=document.getElementById('photoGallery');
+  document.getElementById('photoCount').textContent=photoRows().length+' bilder';
+  document.getElementById('photoMoreWrap').hidden=visible.length>=list.length;
+  if(!list.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">Ingen bilder for dette utvalget. Legg til et bilde eller endre filtrene.</div>';return;}
+  root.innerHTML=visible.map(x=>`<article class="photo-card"><button type="button" class="photo-card-image" data-photo-open="${esc(x.ID)}" aria-label="Vis bilde ${esc(photoDescription(x))}"><img data-photo-thumb="${esc(x.ID)}" alt="Fremgangsbilde ${esc(photoDescription(x))}" loading="lazy" /></button><div class="photo-card-details"><strong>${esc(niceDate(x.Dato))}</strong><p>${esc(x.Vinkel)}</p>${x.Notat?`<p>${esc(x.Notat)}</p>`:''}<div class="photo-card-footer"><small class="muted">Privat</small><button type="button" class="danger" data-photo-delete="${esc(x.ID)}">Slett</button></div></div></article>`).join('');
+  // Små bilder lastes i kontrollerte batcher for å unngå store kall til Apps Script.
+  (async()=>{
+    const elements=[...root.querySelectorAll('[data-photo-thumb]')];
+    for(let i=0;i<elements.length;i+=4){
+      await Promise.all(elements.slice(i,i+4).map(async img=>{
+        try{const src=await photoSrc(img.dataset.photoThumb,'thumb');if(img.isConnected)img.src=src;}
+        catch(e){if(img.isConnected){img.alt='Kunne ikke hente bilde';img.parentElement.textContent='Bilde utilgjengelig';}}
+      }));
+    }
+  })();
+}
+function renderPhotoSelectors(){
+  const photos=photoRows();
+  const options=photos.map(p=>`<option value="${esc(p.ID)}">${esc(photoDescription(p))}</option>`).join('');
+  for (const [id,defaultId] of [['compareLeft',photos[0]?.ID],['compareRight',photos.at(-1)?.ID]]){
+    const select=document.getElementById(id),old=select.value;
+    select.innerHTML='<option value="">Velg bilde</option>'+options;
+    select.value=photos.some(p=>p.ID===old)?old:(defaultId||'');
+  }
+  if(document.getElementById('photoCompareView').classList.contains('active'))renderPhotoCompare();
+}
+async function showPhotoFull(id){
+  const item=photoRows().find(p=>p.ID===id);if(!item)return;
+  const modal=document.getElementById('photoLightbox'),img=document.getElementById('lightboxImage');
+  img.removeAttribute('src');img.alt='Laster bilde';document.getElementById('lightboxCaption').textContent=photoDescription(item)+(item.Notat?' — '+item.Notat:'');
+  modal.hidden=false;
+  try{img.src=await photoSrc(id,'full');img.alt='Fremgangsbilde '+photoDescription(item);}
+  catch(e){document.getElementById('lightboxCaption').textContent='Kunne ikke åpne bilde: '+e.message;}
+}
+function hidePhotoFull(){document.getElementById('photoLightbox').hidden=true;document.getElementById('lightboxImage').removeAttribute('src');}
+async function renderPhotoCompare(){
+  for(const [selectId,frameId,labelId] of [['compareLeft','compareLeftFrame','compareLeftLabel'],['compareRight','compareRightFrame','compareRightLabel']]){
+    const id=document.getElementById(selectId).value,el=document.getElementById(frameId),item=photoRows().find(p=>p.ID===id);
+    const requested=id;el.textContent=item?'Laster bilde …':'Velg et bilde';document.getElementById(labelId).textContent=item?photoDescription(item):'Ikke valgt';
+    if(!item)continue;
+    try{const url=await photoSrc(id,'full');if(document.getElementById(selectId).value!==requested)return;el.innerHTML=`<img alt="${esc(photoDescription(item))}" src="${url}">`;}
+    catch(e){el.textContent='Kunne ikke laste bilde.';}
+  }
+}
+function switchPhotoMode(mode){
+  for(const tab of document.querySelectorAll('[data-photo-mode]')){const active=tab.dataset.photoMode===mode;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));}
+  for(const [name,id] of [['gallery','photoGalleryView'],['compare','photoCompareView'],['film','photoFilmView']]){
+    const panel=document.getElementById(id),active=mode===name;panel.classList.toggle('active',active);panel.hidden=!active;
+  }
+  if(mode==='gallery')renderPhotoGallery();if(mode==='compare')renderPhotoCompare();if(mode==='film')renderFilmInfo();
+}
+function drawFilmIntro(){const canvas=document.getElementById('filmCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#112c3a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#d1e8e7';ctx.textAlign='center';ctx.font='bold 36px system-ui';ctx.fillText('Helsemåler',canvas.width/2,410);ctx.font='24px system-ui';ctx.fillStyle='#9ec3ca';ctx.fillText('Fremgang over tid',canvas.width/2,463);}
+function filmRows(){const a=document.getElementById('filmAngle').value,from=document.getElementById('filmFrom').value,to=document.getElementById('filmTo').value;return photoRows().filter(p=>(!a||p.Vinkel===a)&&(!from||p.Dato>=from)&&(!to||p.Dato<=to));}
+function selectFilmRows(){const rows=filmRows();if(rows.length<=60)return rows;const picks=new Set();for(let i=0;i<60;i++)picks.add(Math.round(i*(rows.length-1)/59));return [...picks].sort((a,b)=>a-b).map(i=>rows[i]);}
+function renderFilmInfo(){
+  const full=filmRows(),used=selectFilmRows(),seconds=Number(document.getElementById('filmSeconds').value);
+  const out=document.getElementById('filmSummary');
+  out.textContent=full.length<2?'Legg til minst to bilder i valgt periode.':`${used.length} bilder i kronologisk rekkefølge · ca. ${(used.length*seconds).toLocaleString('nb-NO',{maximumFractionDigits:1})} sekunder${full.length>60?' · jevnt utvalg fra '+full.length+' bilder':''}.`;
+  const isBusy=!!photoState.run;
+  document.getElementById('filmPlay').disabled=isBusy||full.length<2;
+  document.getElementById('filmDownload').disabled=isBusy||full.length<2;
+  if(!isBusy)drawFilmIntro();
+}
+function drawFilmFrame(ctx,img,p,index,total){
+  const w=ctx.canvas.width,h=ctx.canvas.height;ctx.fillStyle='#112b38';ctx.fillRect(0,0,w,h);
+  const pad=30,areaTop=35,areaBottom=765;
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const ratio=Math.min((w-2*pad)/iw,(areaBottom-areaTop)/ih);
+  const dw=iw*ratio,dh=ih*ratio,dx=(w-dw)/2,dy=areaTop+(areaBottom-areaTop-dh)/2;
+  ctx.drawImage(img,dx,dy,dw,dh);
+  ctx.fillStyle='#e4f5f2';ctx.font='bold 29px system-ui';ctx.textAlign='left';ctx.fillText(niceDate(p.Dato),35,808);
+  ctx.fillStyle='#aac5cb';ctx.font='22px system-ui';ctx.fillText(p.Vinkel,35,843);
+  ctx.textAlign='right';ctx.fillText(`${index+1} / ${total}`,w-35,839);
+  const progress=(index+1)/total;ctx.fillStyle='#355567';ctx.fillRect(35,862,w-70,6);ctx.fillStyle='#38b3a6';ctx.fillRect(35,862,(w-70)*progress,6);
+}
+async function loadImageElement(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Kunne ikke dekode bilde.'));img.src=src;});}
+async function runFilm(exportVideo){
+  if(photoState.run)return;
+  const photos=selectFilmRows();if(photos.length<2){toast('Velg minst to bilder for tidslinjen.',true);return;}
+  const canvas=document.getElementById('filmCanvas'),ctx=canvas.getContext('2d');
+  let stream=null,recorder=null;
+  const status=document.getElementById('filmStatus');
+  const run={cancelled:false};photoState.run=run;
+  document.getElementById('filmPlay').disabled=true;document.getElementById('filmDownload').disabled=true;document.getElementById('filmStop').disabled=false;
+  try{
+    if(exportVideo&&(!canvas.captureStream||!window.MediaRecorder))throw new Error('Denne nettleseren støtter ikke videoeksport her. Prøv Chrome, Edge eller en oppdatert Safari.');
+    status.textContent='Henter bilder fra privat lagring …';
+    const frames=[];
+    for(let i=0;i<photos.length;i++){
+      if(run.cancelled)return;
+      const src=await photoSrc(photos[i].ID,'full');frames.push(await loadImageElement(src));
+      status.textContent=`Henter bilder: ${i+1} / ${photos.length}`;
+    }
+    if(run.cancelled)return;
+    const seconds=Number(document.getElementById('filmSeconds').value);
+    let recordedPromise=null, mime='';
+    if(exportVideo){
+      const supported=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+      mime=supported.find(s=>MediaRecorder.isTypeSupported(s))||'';
+      stream=canvas.captureStream(24);
+      recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:1800000}:{videoBitsPerSecond:1800000});
+      const chunks=[];
+      recordedPromise=new Promise((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};recorder.onerror=e=>reject(new Error('Videoopptak mislyktes.'));recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mime||'video/webm'}));});
+      drawFilmFrame(ctx,frames[0],photos[0],0,photos.length);
+      recorder.start(350);
+    }
+    for(let i=0;i<photos.length;i++){
+      const end=performance.now()+seconds*1000;
+      while(performance.now()<end){
+        if(run.cancelled)break;
+        drawFilmFrame(ctx,frames[i],photos[i],i,photos.length);
+        status.textContent=`${exportVideo?'Lager film':'Spiller av'}: ${i+1} / ${photos.length}`;
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+      }
+      if(run.cancelled)break;
+    }
+    if(recorder&&recorder.state!=='inactive'){await new Promise(resolve=>setTimeout(resolve,150));recorder.stop();}
+    if(exportVideo && !run.cancelled){
+      const video=await recordedPromise;
+      if(video.size<500)throw new Error('Videoen var tom. Prøv en annen nettleser.');
+      const ext=video.type.includes('mp4')?'mp4':'webm';const url=URL.createObjectURL(video);const a=document.createElement('a');a.href=url;a.download='helsemaler_fremgang_'+today()+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent='Filmen er klar og nedlastingen er startet ('+ext.toUpperCase()+').';
+    }else if(run.cancelled){status.textContent='Avspilling stoppet.';}
+    else{status.textContent='Avspillingen er ferdig.';}
+  }catch(err){status.textContent='Kunne ikke lage film: '+err.message;toast(err.message,true);}
+  finally{
+    if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(_){}}
+    if(stream)stream.getTracks().forEach(track=>track.stop());
+    photoState.run=null;document.getElementById('filmStop').disabled=true;
+    document.getElementById('filmPlay').disabled=selectFilmRows().length<2;
+    document.getElementById('filmDownload').disabled=selectFilmRows().length<2;
+  }
+}
+function jpegScaled(img,maxSide,quality){const sourceMax=Math.max(img.naturalWidth,img.naturalHeight);const scale=Math.min(1,maxSide/sourceMax);const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',quality);}
+async function optimizePhoto(file){
+  if(!file||!file.type.startsWith('image/'))throw new Error('Velg en bildefil.');
+  if(file.size>25*1024*1024)throw new Error('Bildet er større enn 25 MB. Velg eller reduser bildet først.');
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await loadImageElement(url);
+    const thumb=jpegScaled(img,340,.74);
+    let full='';
+    for(const [side,q] of [[1800,.82],[1600,.80],[1400,.77],[1200,.73],[1000,.70],[800,.68]]){
+      full=jpegScaled(img,side,q);
+      if((full.length-23)*.75<=2*1024*1024)break;
+    }
+    if((full.length-23)*.75>2*1024*1024)throw new Error('Bildet ble for stort etter komprimering.');
+    return {imageData:full,thumbnailData:thumb};
+  }finally{URL.revokeObjectURL(url);}
+}
+async function handlePhotoSubmit(e){
+  e.preventDefault();const form=e.target,button=form.querySelector('[type=submit]'),status=document.getElementById('photoUploadStatus'),file=document.getElementById('photoFile').files[0];
+  if(!file){toast('Velg et bilde først.',true);return;}
+  button.disabled=true;
+  try{
+    status.textContent='Tilpasser bildefilen …';const encoded=await optimizePhoto(file);
+    status.textContent='Lagrer privat i Google Drive …';
+    const result=await call('savePhoto',{Dato:document.getElementById('photoDate').value,Vinkel:document.getElementById('photoAngle').value,Notat:document.getElementById('photoNote').value,...encoded});
+    status.textContent='Lagret.';form.reset();document.getElementById('photoDate').value=today();
+    document.getElementById('photoUploadPreview').hidden=true;if(photoState.previewUrl){URL.revokeObjectURL(photoState.previewUrl);photoState.previewUrl=null;}
+    photoState.visible=18;await reload();toast(result);
+  }catch(err){status.textContent='Kunne ikke lagre: '+err.message;toast(err.message,true);}
+  finally{button.disabled=false;}
+}
+function photoUploadPreview(){
+  if(photoState.previewUrl){URL.revokeObjectURL(photoState.previewUrl);photoState.previewUrl=null;}
+  const file=document.getElementById('photoFile').files[0],box=document.getElementById('photoUploadPreview');
+  if(!file){box.hidden=true;return;}
+  photoState.previewUrl=URL.createObjectURL(file);
+  document.getElementById('photoUploadImage').src=photoState.previewUrl;
+  document.getElementById('photoUploadFileName').textContent=file.name;
+  box.hidden=false;
+}
+function refreshPhotosUI(){
+  if(!document.getElementById('photos').classList.contains('active'))return;
+  renderPhotoGallery();renderPhotoSelectors();renderFilmInfo();
+}
+function initPhotos(){
+  document.getElementById('photoDate').value=today();
+  drawFilmIntro();
+  document.getElementById('formPhoto').addEventListener('submit',handlePhotoSubmit);
+  document.getElementById('photoFile').addEventListener('change',photoUploadPreview);
+  document.querySelectorAll('[data-photo-mode]').forEach(el=>el.addEventListener('click',()=>switchPhotoMode(el.dataset.photoMode)));
+  for(const id of ['photoFilterDate','photoFilterAngle'])document.getElementById(id).addEventListener('change',()=>{photoState.visible=18;renderPhotoGallery();});
+  document.getElementById('photoResetFilter').addEventListener('click',()=>{document.getElementById('photoFilterDate').value='';document.getElementById('photoFilterAngle').value='';photoState.visible=18;renderPhotoGallery();});
+  document.getElementById('photoMore').addEventListener('click',()=>{photoState.visible+=18;renderPhotoGallery();});
+  document.getElementById('photoGallery').addEventListener('click',async e=>{
+    const del=e.target.closest('[data-photo-delete]');
+    if(del){const id=del.dataset.photoDelete;if(!confirm('Slette dette fremgangsbildet? Begge bildefilene flyttes til Google Drive-papirkurven.'))return;del.disabled=true;try{toast(await call('deletePhoto',id));photoState.thumbs.delete(id);photoState.full.delete(id);await reload();}catch(err){toast(err.message,true);}finally{del.disabled=false;}return;}
+    const open=e.target.closest('[data-photo-open]');if(open)showPhotoFull(open.dataset.photoOpen);
+  });
+  for(const id of ['compareLeft','compareRight'])document.getElementById(id).addEventListener('change',renderPhotoCompare);
+  document.getElementById('photoSwap').addEventListener('click',()=>{const a=document.getElementById('compareLeft'),b=document.getElementById('compareRight');[a.value,b.value]=[b.value,a.value];renderPhotoCompare();});
+  for(const id of ['filmAngle','filmFrom','filmTo','filmSeconds'])document.getElementById(id).addEventListener('change',renderFilmInfo);
+  document.getElementById('filmPlay').addEventListener('click',()=>runFilm(false));
+  document.getElementById('filmDownload').addEventListener('click',()=>runFilm(true));
+  document.getElementById('filmStop').addEventListener('click',()=>{if(photoState.run)photoState.run.cancelled=true;});
+  document.getElementById('photoLightboxClose').addEventListener('click',hidePhotoFull);
+  document.getElementById('photoLightbox').addEventListener('click',e=>{if(e.target.id==='photoLightbox')hidePhotoFull();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePhotoFull();});
+}
+
+init();
+</script>
+</body></html>

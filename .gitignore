@@ -1,0 +1,32 @@
+# Google-konto / Apps Script - ALDRI i git
+.clasp.json
+.clasprc.json
+client_secret*.json
+credentials*.json
+service-account*.json
+.env
+.env.*
+!.env.example
+
+# Personlige helseopplysninger, bilder, eksporter og sikkerhetskopier
+private/
+data/
+backups/
+exports/
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.heic
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.webm
+
+# Lokal utvikling
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+coverage/

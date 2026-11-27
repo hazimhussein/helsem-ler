@@ -154,7 +154,7 @@ npx clasp create-deployment --deploymentId DIN_DEPLOYMENT_ID --description "Ny v
 
 ## Historikk og data – viktig forskjell
 
-`src/Legacy2025.gs` har **ingen historiske målinger**, bevisst. Den opprinnelige `Legacy2025.gs` fra versjon 3 inneholdt 49 personlige registreringer som ikke bør publiseres på GitHub. Hvis historikken **allerede er importert i Google Sheets**, vil den forbli der når du oppdaterer webapp-koden. Det samme gjelder fremgangsbilder på Drive.
+`src/Legacy2025.gs` har **ingen historiske målinger**, bevisst. Hvis historikken **allerede er importert i Google Sheets**, vil den forbli der når du oppdaterer webapp-koden. Det samme gjelder fremgangsbilder på Drive.
 
 Ved **helt ny installasjon** blir historikkarket opprettet, men de gamle radene importeres ikke automatisk. Ønsker du å importere dem, kan du gjøre det privat direkte til Google Sheets fra din tidligere versjon, eller via en lokal midlertidig fil som **ikke** sjekkes inn i GitHub. Du finner mer om bruk av originalappen i `docs/BRUKERVEILEDNING.md`.
 
